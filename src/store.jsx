@@ -11,6 +11,9 @@ const initialState = {
   isLoading: false,
 };
 
+
+// reducer 
+
 const taskReducer = (state = initialState, action) => {
   switch (action.type) {
     case ADD_TASK:
@@ -36,6 +39,9 @@ const taskReducer = (state = initialState, action) => {
   }
 };
 
+
+//create a store
+
 export const store = createStore(
   taskReducer,
   composeWithDevTools(applyMiddleware(thunk)),
@@ -52,6 +58,8 @@ export const deleteTask = (id) => {
   };
 };
 
+
+//thunk middleware 
 export const fetchTask = () => {
   return async (dispatch) => {
     try {
